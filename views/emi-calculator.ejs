@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="wid th=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row justify-content-center align-items-center vh-100">
+            <div class="col-md-6 col-12">
+                <h1>EMI Calculator</h1>
+                <form id="emiForm">
+                    <label for="principal" class="form-label">Principal Amount:</label>
+                    <input type="number" id="principal" name="principal" required value="1200000"><br>
+
+                    <label for="interestRate" class="form-label">Annual Interest Rate (%):</label>
+                    <input type="range" class="form-range" min="0" max="15" value="6" id="interestRate" name="rate"><br>
+                    <output for="rate" id="rateOutput" aria-hidden="true">6</output>
+
+                    <label for="time" class="form-label">Time (in years):</label>
+                    <input type="range" class="form-range" min="1" max="30" value="8" id="time" name="time"><br>
+                    <output for="time" id="timeOutput" aria-hidden="true">8</output>
+
+                </form>
+            </div>
+            <div class="col-6 col-md-6 ">
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const ctx = document.getElementById('myChart');
+        const interestRate = document.getElementById('interestRate');
+        const interestRateOutput = document.getElementById('rateOutput');
+        const principalAmount = document.getElementById("principal")
+        const time = document.getElementById("time");
+        const timeOutput = document.getElementById('timeOutput');
+
+        // chart
+        // const ctx = document.getElementById('myChart');
+        const myChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Principal Amount', 'EMI'],
+                datasets: [{
+                    label: 'Total Repayment',
+                    data: [1500000, 150000],
+                    backgroundColor: [
+                        'rgb(255, 99, 132)',
+                        'rgb(54, 162, 235)',
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+        });
+
+
+        // function calculateEMI() {
+        //     let monthlyRate = interestRate.value / 1200;
+        //     let totalMonth = time.value * 12
+        //     console.log(monthlyRate, totalMonth)
+        //     let EMI = (((totalMonth * 0.01) * (Math.pow((1 + monthlyRate), totalMonth))) / (Math.pow((1 + monthlyRate), totalMonth) - 1));
+        //     console.log(EMI)
+        // }
+
+        function calculateEMI() {
+            let P = principal.value; // Principal loan amount
+            let r = interestRate.value / 1200; // Monthly interest rate
+            let n = time.value * 12;   // Number of months
+
+            let EMI = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            console.log("EMI:", EMI.toFixed(2));
+            return n*EMI;
+        }
+
+
+        function updateChart() {
+            let totalEMI= calculateEMI();
+            myChart.data.datasets[0].data = [principalAmount.value,totalEMI ];
+            myChart.update()
+        }
+
+    
+        document.getElementById("emiForm",function(e){
+            e.preventDefault()
+            updateChart()
+        })
+
+        // Set initial value
+        interestRate.addEventListener('input', function () {
+            interestRateOutput.textContent = this.value;
+            updateChart()
+        });
+
+        time.addEventListener('input', function () {
+            timeOutput.textContent = this.value;
+            updateChart()
+        });
+         principalAmount.addEventListener('input', function () {
+            console.log("hlo")
+            updateChart()
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "name": "For Sale"
+    },
+    {
+        "id": 2,
+        "name": "For Rent"
+    },
+    {
+        "id": 3,
+        "name": "For Sale or Rent"
+    }
+]
